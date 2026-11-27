@@ -4,8 +4,8 @@
 
 | 服务 | 端口 | 说明 |
 | --- | --- | --- |
-| 后端 emsboot | 8081 | 原 8080 被本机 Jetty 进程占用，已改为 8081 |
-| 前端 vue-element-admin | 9527 | vue-cli dev server |
+| 后端 ptbems-api | 8081 | 原 8080 被本机 Jetty 进程占用，已改为 8081 |
+| 前端 ptbems-web | 9527 | vue-cli dev server |
 
 前端 `src` 中写死的 `http://localhost:8080` 已统一替换为 `http://localhost:8081`。
 后端端口在 `ems/src/main/resources/application.yml` 的 `server.port`。
@@ -24,7 +24,7 @@
 ```powershell
 & 'E:\dev\mysql\mysql-8.0.43-winx64\bin\mysql.exe' -uroot -p123456 -e "DROP DATABASE IF EXISTS practice_teaching_base_ems; CREATE DATABASE practice_teaching_base_ems DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
 
-cmd /c "E:\dev\mysql\mysql-8.0.43-winx64\bin\mysql.exe -uroot -p123456 --default-character-set=utf8mb4 practice_teaching_base_ems < ""E:\workplace\me\emsboot\ems\src\main\resources\db\practice_teaching_base_ems.sql"""
+cmd /c "E:\dev\mysql\mysql-8.0.43-winx64\bin\mysql.exe -uroot -p123456 --default-character-set=utf8mb4 practice_teaching_base_ems < ""E:\workplace\me\ptbems-api\ems\src\main\resources\db\practice_teaching_base_ems.sql"""
 ```
 
 脚本为 Navicat 导出的数据 + 结构，共 22 张表，包含 171 个用户、162 台设备。
@@ -34,15 +34,15 @@ cmd /c "E:\dev\mysql\mysql-8.0.43-winx64\bin\mysql.exe -uroot -p123456 --default
 ```powershell
 $env:JAVA_HOME='E:\dev\java\jdk\jdk_8.461'
 $env:Path="$env:JAVA_HOME\bin;$env:Path"
-cd E:\workplace\me\emsboot\ems
+cd E:\workplace\me\ptbems-api\ems
 mvn -DskipTests package
-java -jar target\emsboot-0.0.1.jar
+java -jar target\ptbems-api-0.0.1.jar
 ```
 
 ## 启动前端
 
 ```powershell
-cd E:\workplace\me\vue-element-admin
+cd E:\workplace\me\ptbems-web
 npm install --legacy-peer-deps --allow-git=all
 $env:NODE_OPTIONS='--openssl-legacy-provider'
 npm run dev

@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>top.dj</groupId>
-    <artifactId>emsboot</artifactId>
+    <artifactId>ptbems-api</artifactId>
     <version>0.0.1</version>
-    <name>emsboot</name>
-    <description>equipment management system project for Spring Boot</description>
+    <name>ptbems-api</name>
+    <description>practice teaching base equipment management system api</description>
 
     <properties>
         <java.version>1.8</java.version>
