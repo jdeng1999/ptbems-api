@@ -1,2 +1,9 @@
 # Project exclude paths
 /ems/target/
+
+# IDE
+.idea/
+*.iml
+
+# logs
+*.log
