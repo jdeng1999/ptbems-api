@@ -19,12 +19,12 @@
 
 ## 导入数据库
 
-数据库脚本由项目提供：
+数据库脚本位于后端资源目录：`ems/src/main/resources/db/practice_teaching_base_ems.sql`
 
 ```powershell
 & 'E:\dev\mysql\mysql-8.0.43-winx64\bin\mysql.exe' -uroot -p123456 -e "DROP DATABASE IF EXISTS practice_teaching_base_ems; CREATE DATABASE practice_teaching_base_ems DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
 
-cmd /c "E:\dev\mysql\mysql-8.0.43-winx64\bin\mysql.exe -uroot -p123456 --default-character-set=utf8mb4 practice_teaching_base_ems < ""F:\win\新建文件夹\practice_teaching_base_ems.sql"""
+cmd /c "E:\dev\mysql\mysql-8.0.43-winx64\bin\mysql.exe -uroot -p123456 --default-character-set=utf8mb4 practice_teaching_base_ems < ""E:\workplace\me\emsboot\ems\src\main\resources\db\practice_teaching_base_ems.sql"""
 ```
 
 脚本为 Navicat 导出的数据 + 结构，共 22 张表，包含 171 个用户、162 台设备。
